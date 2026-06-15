@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/cancelei-org/anvaya-gita/blob/main/schema.json",
+  "title": "Anvaya Gītā chapter file",
+  "type": "object",
+  "required": ["text", "chapter", "verses"],
+  "additionalProperties": false,
+  "properties": {
+    "text": { "type": "string", "const": "Bhagavad Gītā" },
+    "chapter": { "type": "integer", "minimum": 1, "maximum": 18 },
+    "verses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ref", "devanagari", "iast", "en", "origin"],
+        "additionalProperties": false,
+        "properties": {
+          "ref": { "type": "string", "pattern": "^BG \\d+\\.\\d+$" },
+          "devanagari": { "type": "string", "minLength": 1 },
+          "iast": { "type": "string", "minLength": 1 },
+          "en": { "type": "string", "minLength": 1 },
+          "origin": { "type": "string", "enum": ["generated", "human"] }
+        }
+      }
+    }
+  }
+}
